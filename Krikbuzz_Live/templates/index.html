@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live | Cricket, clearly.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">K</span><span>KRIKBUZZ<span class="accent"> LIVE</span></span></a>
+  <nav><a class="active" href="#matches">Matches</a><a href="#insights">AI Insights</a><a href="#about">About</a></nav>
+  <span class="live-pill"><i></i> MATCH CENTRE</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">THE GAME, IN REAL TIME</p>
+      <h1>Every ball.<br><span>Every moment.</span></h1>
+      <p class="hero-text">Your cricket match centre with score updates, match context and AI-powered insights in one clean view.</p>
+      <a class="primary-btn" href="#matches">Explore matches <b>↘</b></a>
+    </div>
+    <div class="hero-art">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="ball">✦</div><div class="art-label">CRICKET<br><strong>INTELLIGENCE</strong></div>
+      <div class="art-stat"><small>BUILT FOR FANS</small><strong>01 / 26</strong></div>
+    </div>
+  </section>
+
+  <section class="section" id="matches">
+    <div class="section-head"><div><p class="eyebrow">ON THE FIELD</p><h2>Match centre</h2></div><span class="demo-note">Demo data mode</span></div>
+    <div class="match-grid" id="matchGrid">
+      {% for m in matches %}
+      <article class="match-card" data-id="{{ m.id }}">
+        <div class="card-top"><span>{{ m.series }}</span><span class="status-dot">● {{ m.status }}</span></div>
+        <div class="teams">
+          <div class="team"><span class="team-badge">{{ m.short1 }}</span><div><b>{{ m.team1 }}</b><strong>{{ m.score1 }}</strong><small>{{ m.overs1 }} overs</small></div></div>
+          <div class="team"><span class="team-badge alt">{{ m.short2 }}</span><div><b>{{ m.team2 }}</b><strong>{{ m.score2 }}</strong><small>{{ m.result or 'In progress' }}</small></div></div>
+        </div>
+        <div class="card-bottom"><span>⌖ {{ m.venue }}</span><button class="text-btn details-btn">Match details ↗</button></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="insight-section" id="insights">
+    <div class="insight-intro"><p class="eyebrow">A SMARTER WAY TO FOLLOW</p><h2>Make sense of<br>the match.</h2><p>Ask a cricket question and get a concise match explanation. The app includes a local fallback and can connect to an AI API.</p>
+      <div class="feature-line"><span>✦</span> Context-aware cricket insights</div>
+      <div class="feature-line"><span>✦</span> Simple language, clear answers</div>
+      <div class="feature-line"><span>✦</span> AI integration ready</div>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-panel-head"><span class="ai-icon">✦</span><div><b>Krikbuzz AI</b><small>CRICKET INSIGHT ASSISTANT</small></div><span class="online">● READY</span></div>
+      <label for="matchSelect">Choose a match</label>
+      <select id="matchSelect">{% for m in matches %}<option value="{{ m.id }}">{{ m.team1 }} vs {{ m.team2 }}</option>{% endfor %}</select>
+      <label for="question">What would you like to know?</label>
+      <textarea id="question" placeholder="Example: Summarise the current match situation..."></textarea>
+      <button id="askBtn" class="ask-btn">Generate insight <span>→</span></button>
+      <div class="answer" id="answer"><span class="answer-star">✦</span><p>Your match insight will appear here. Select a match and ask a question to begin.</p></div>
+      <small class="disclaimer">Insights are informational. Demo scores are illustrative, not live verified data.</small>
+    </div>
+  </section>
+  <section class="about" id="about"><p class="eyebrow">ABOUT THE PROJECT</p><h2>Built for the love of cricket.</h2><p>Krikbuzz Live brings match information and explainable AI assistance together in a responsive cricket dashboard.</p></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">K</span><span>KRIKBUZZ<span class="accent"> LIVE</span></span></a><span>Student project • AI Open Round 2</span><span>© 2026 Krikbuzz Live</span></footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
